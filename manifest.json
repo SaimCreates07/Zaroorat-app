@@ -1,0 +1,18 @@
+
+{
+  "name": "ZAROORAT",
+  "short_name": "ZAROORAT",
+  "description": "Your Daily Life Assistant",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0912",
+  "theme_color": "#0b0912",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "logo.png.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0912">
+  <title>ZAROORAT 3.0</title>
+  <link rel="stylesheet" href="Style.css">
+</head><link rel="manifest" href="manifest.json">
+<div style="margin:20px; text-align:center;">
+  <button onclick="downloadBackup()" style="padding:12px 20px; font-size:16px; border-radius:10px;">💾 Backup Save Karo</button>
+  <br><br>
+  <label style="padding:12px 20px; font-size:16px; border:1px solid #888; border-radius:10px; display:inline-block;">
+    📂 Backup Wapas Lao
+    <input type="file" accept=".json" onchange="restoreBackup(event)" style="display:none;">
+  </label>
+</div>
+<body>
+
+  <header class="top">
+    <div class="brand">
+      <img class="brand-logo" src="logo.png.png" alt="ZAROORAT Logo">
+      <div>
+        <h1>ZAROORAT</h1>
+        <small>YOUR DAILY LIFE ASSISTANT</small>
+      </div>
+    </div>
+
+    <button class="lang" onclick="toggleLanguage()">اردو</button>
+  </header>
+
+  <main class="container">
+
+    <section class="welcome">
+      <div>
+        <p class="muted" id="greeting">WELCOME BACK</p>
+        <h2 id="welcomeTitle">Make today count.</h2>
+        <p id="today"></p>
+        <p id="clock"></p>
+      </div>
+
+      <div class="crown-big">
+        <img src="logo.png.png" alt="ZAROORAT Logo" class="home-logo">
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <span>✓</span>
+        <p id="taskStat">TASKS</p>
+        <h2 id="taskCount">0</h2>
+      </div>
+
+      <div class="stat">
+        <span>🛒</span>
+        <p id="shopStat">SHOPPING</p>
+        <h2 id="shopCount">0</h2>
+      </div>
+
+      <div class="stat">
+        <span>💰</span>
+        <p id="expenseStat">EXPENSES</p>
+        <h2 id="expenseTotal">Rs. 0</h2>
+      </div>
+    </section>
+
+    <section class="searchbox">
+      <input id="searchInput" type="search" placeholder="Search your entries..." oninput="searchEntries()">
+    </section>
+
+    <h3 class="section-title" id="servicesTitle">YOUR SERVICES</h3>
+
+    <section class="services">
+      <button class="service" onclick="showSection('tasks')">
+        <span>✓</span>
+        <b id="taskCard">Daily Tasks</b>
+        <small>Manage your day</small>
+      </button>
+
+      <button class="service" onclick="showSection('shopping')">
+        <span>🛒</span>
+        <b id="shopCard">Shopping List</b>
+        <small>Things you need</small>
+      </button>
+
+      <button class="service" onclick="showSection('expenses')">
+        <span>💰</span>
+        <b id="expenseCard">Expenses</b>
+        <small>Track your money</small>
+      </button>
+
+      <button class="service" onclick="showSection('planner')">
+        <span>📅</span>
+        <b id="plannerCard">Daily Planner</b>
+        <small>Plan your routine</small>
+      </button>
+
+      <button class="service" onclick="showSection('health')">
+        <span>❤️</span>
+        <b id="healthCard">Health Tracker</b>
+        <small>Weight &amp; Temperature</small>
+      </button>
+    </section>
+
+    <section class="workspace">
+      <div class="work-head">
+        <h2 id="sectionTitle">Dashboard</h2>
+        <button class="back" onclick="showSection('home')">Home</button>
+      </div>
+
+      <div id="content">
+        <p class="muted">Choose a service to get started.</p>
+      </div>
+    </section>
+
+    <section class="tools">
+      <h3>DATA &amp; SETTINGS</h3>
+
+      <button class="tool-btn" onclick="downloadBackup()">⬇ Download Backup</button>
+
+      <label class="tool-btn upload">
+        ⬆ Restore Backup
+        <input type="file" id="restoreFile" accept=".json,application/json" onchange="restoreBackup(event)">
+      </label>
+
+      <button class="tool-btn danger" onclick="clearAllData()">Clear All Data</button>
+    </section>
+
+    <footer>ZAROORAT <span>•</span> VERSION 3.0</footer>
+
+  </main>
+
+  <script src="script.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("ZAROORAT Ready"))
+      .catch(error => console.log("Service Worker Error:", error));
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+
+/* =================================
+   ZAROORAT 3.0 - MOBILE FIRST
+================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  background: #0b0912;
+  color: #f7f3ff;
+  font-family: Arial, sans-serif;
+  padding-bottom: 25px;
+  overflow-x: hidden;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* HEADER */
+
+.top {
+  width: 100%;
+  background: #151020;
+  border-bottom: 1px solid #3d2858;
+  padding: 12px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  color: #e9bd63;
+  letter-spacing: 2px;
+  font-size: 19px;
+}
+
+.brand small {
+  display: block;
+  color: #aaa0b9;
+  font-size: 8px;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+.lang, .back {
+  background: #302044;
+  border: 1px solid #a47bd0;
+  color: white;
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+  width: 100%;
+  max-width: 520px;
+  padding: 15px;
+  margin: 0 auto;
+}
+
+/* WELCOME */
+
+.welcome {
+  width: 100%;
+  background: linear-gradient(
+    135deg,
+    #29183e,
+    #171021,
+    #39234d
+  );
+  border: 1px solid #79529a;
+  border-radius: 19px;
+  padding: 20px 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 145px;
+  gap: 8px;
+}
+
+.muted {
+  color: #a99db9;
+  font-size: 11px;
+}
+
+.welcome h2 {
+  font-size: 21px;
+  margin: 9px 0;
+  line-height: 1.3;
+}
+
+#today, #clock {
+  color: #e9bd63;
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.crown-big {
+  flex-shrink: 0;
+}
+
+.home-logo {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+}
+
+/* STATISTICS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 15px 0;
+}
+
+.stat {
+  min-width: 0;
+  background: #171321;
+  border: 1px solid #49315f;
+  border-radius: 13px;
+  padding: 13px 5px;
+  text-align: center;
+}
+
+.stat span {
+  font-size: 20px;
+}
+
+.stat p {
+  color: #a99db9;
+  font-size: 9px;
+  margin: 7px 0;
+}
+
+.stat h2 {
+  color: #e9bd63;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+/* SEARCH */
+
+.searchbox {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.searchbox input, .field {
+  width: 100%;
+  background: #171321;
+  color: white;
+  border: 1px solid #51376c;
+  border-radius: 12px;
+  padding: 14px;
+  outline: none;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: #e9bd63;
+}
+
+/* SECTION TITLE */
+
+.section-title {
+  color: #e9bd63;
+  margin: 22px 0 13px;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+/* SERVICES */
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.service {
+  width: 100%;
+  min-width: 0;
+  background: linear-gradient(145deg, #21192e, #171321);
+  border: 1px solid #49315f;
+  color: white;
+  border-radius: 15px;
+  text-align: left;
+  padding: 15px;
+  min-height: 115px;
+  transition: .2s;
+}
+
+.service:active, .tool-btn:active {
+  transform: scale(.97);
+}
+
+.service span {
+  display: block;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.service b {
+  display: block;
+  color: #e9bd63;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.service small {
+  color: #a99db9;
+  font-size: 10px;
+}
+
+/* WORKSPACE */
+
+.workspace {
+  width: 100%;
+  margin-top: 20px;
+  padding: 15px;
+  background: #171321;
+  border: 1px solid #49315f;
+  border-radius: 16px;
+  min-height: 150px;
+  overflow-wrap: anywhere;
+}
+
+.work-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.work-head h2 {
+  color: #e9bd63;
+  font-size: 18px;
+}
+
+/* BUTTONS */
+
+.add-btn, .tool-btn {
+  display: block;
+  width: 100%;
+  background: linear-gradient(100deg, #7045a0, #39244f);
+  border: 1px solid #9a70c2;
+  color: white;
+  padding: 13px;
+  border-radius: 11px;
+  margin: 9px 0;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* ENTRIES */
+
+.entry {
+  background: #211a2d;
+  border: 1px solid #49315f;
+  border-radius: 10px;
+  padding: 11px;
+  margin: 9px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+
+.entry .entry-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.entry.done .entry-text {
+  text-decoration: line-through;
+  color: #8f8799;
+}
+
+.small-btn {
+  background: #38264d;
+  color: white;
+  border: 1px solid #79529a;
+  border-radius: 7px;
+  padding: 8px;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.delete {
+  background: #582533;
+  border-color: #a54a5d;
+}
+
+.total {
+  color: #e9bd63;
+  font-size: 20px;
+  margin: 15px 0;
+}
+
+/* SETTINGS */
+
+.tools {
+  margin-top: 20px;
+  background: #171321;
+  border: 1px solid #49315f;
+  border-radius: 15px;
+  padding: 15px;
+}
+
+.tools h3 {
+  color: #e9bd63;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.upload {
+  cursor: pointer;
+}
+
+.upload input {
+  display: none;
+}
+
+.danger {
+  background: #512332;
+  border-color: #93495d;
+}
+
+/* FOOTER */
+
+footer {
+  color: #847990;
+  text-align: center;
+  margin: 25px 0 5px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+footer span {
+  color: #e9bd63;
+}
+
+.empty {
+  color: #a99db9;
+  padding: 12px 0;
+  font-size: 13px;
+}
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 360px) {
+  .container {
+    padding: 11px;
+  }
+
+  .welcome {
+    padding: 15px 12px;
+  }
+
+  .welcome h2 {
+    font-size: 18px;
+  }
+
+  .home-logo {
+    width: 70px;
+    height: 70px;
+  }
+
+  .stat h2 {
+    font-size: 14px;
+  }
+
+  .service {
+    padding: 12px;
+  }
+}
+
+/* TABLET AND LARGE SCREENS */
+
+@media (min-width: 700px) {
+  .container {
+    max-width: 520px;
+  }
+}
